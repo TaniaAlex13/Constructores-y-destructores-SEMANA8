@@ -1,6 +1,8 @@
 import os
 import subprocess
 
+# Función para mostrar el código de un script
+
 def mostrar_codigo(ruta_script):
     # Asegúrate de que la ruta al script es absoluta
     ruta_script_absoluta = os.path.abspath(ruta_script)
@@ -17,6 +19,8 @@ def mostrar_codigo(ruta_script):
         print(f"Ocurrió un error al leer el archivo: {e}")
         return None
 
+# Función para ejecutar un script Python
+
 def ejecutar_codigo(ruta_script):
     try:
         if os.name == 'nt':  # Windows
@@ -25,6 +29,8 @@ def ejecutar_codigo(ruta_script):
             subprocess.Popen(['xterm', '-hold', '-e', 'python3', ruta_script])
     except Exception as e:
         print(f"Ocurrió un error al ejecutar el código: {e}")
+
+# Menú principal del Dashboard
 
 def mostrar_menu():
     # Define la ruta base donde se encuentra el dashboard.py
@@ -37,7 +43,9 @@ def mostrar_menu():
 
     while True:
         print("\nMenu Principal - Dashboard")
+        
         # Imprime las opciones del menú principal
+        
         for key in unidades:
             print(f"{key} - {unidades[key]}")
         print("0 - Salir")
@@ -50,6 +58,8 @@ def mostrar_menu():
             mostrar_sub_menu(os.path.join(ruta_base, unidades[eleccion_unidad]))
         else:
             print("Opción no válida. Por favor, intenta de nuevo.")
+
+# Submenú para carpetas de cada unidad
 
 def mostrar_sub_menu(ruta_unidad):
     sub_carpetas = [f.name for f in os.scandir(ruta_unidad) if f.is_dir()]
@@ -76,6 +86,8 @@ def mostrar_sub_menu(ruta_unidad):
 
 def mostrar_scripts(ruta_sub_carpeta):
     scripts = [f.name for f in os.scandir(ruta_sub_carpeta) if f.is_file() and f.name.endswith('.py')]
+
+# Submenú para scripts Python
 
     while True:
         print("\nScripts - Selecciona un script para ver y ejecutar")
